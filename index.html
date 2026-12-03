@@ -228,7 +228,7 @@
                 </div>
             </div>
 
-            <!-- شبكة الأقسام الخمسة -->
+            <!-- شبكة الأقسام التسعة -->
             <div class="grid grid-cols-1 gap-3.5">
                 
                 <!-- 1.1 حاسبة العمر الدقيقة -->
@@ -327,7 +327,7 @@
                                 <span class="text-[10px] px-2 py-0.5 rounded bg-maroon-dark border border-maroon-base font-bold">1.6</span>
                                 <h3 class="font-bold text-base text-white">تحويل الصور إلى PDF</h3>
                             </div>
-                            <p class="text-xs text-gray-300 mt-0.5">دمج وتحويل حتى 40 صورة إلى ملف PDF واحد مع التحميل</p>
+                            <p class="text-xs text-gray-300 mt-0.5">دمج وتحويل حتى 40 صورة إلى ملف PDF وتنزيله مباشرة</p>
                         </div>
                     </div>
                     <i class="fa-solid fa-chevron-left text-gray-400"></i>
@@ -362,6 +362,23 @@
                                 <h3 class="font-bold text-base text-white">قياس سرعة الإنترنت</h3>
                             </div>
                             <p class="text-xs text-gray-300 mt-0.5">اختبار التحميل والرفع والـ Ping والـ Jitter مع تقدير أوقات التحميل</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-left text-gray-400"></i>
+                </button>
+
+                <!-- 1.9 الفيديوهات -->
+                <button onclick="openSection('videosSection')" class="maroon-card p-4 text-right flex items-center justify-between w-full group">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-maroon-base border border-maroon-glow flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-circle-play text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-maroon-dark border border-maroon-base font-bold">1.9</span>
+                                <h3 class="font-bold text-base text-white">الفيديوهات</h3>
+                            </div>
+                            <p class="text-xs text-gray-300 mt-0.5">مشاهدة الفيديو المميز مباشرة داخل المنصة</p>
                         </div>
                     </div>
                     <i class="fa-solid fa-chevron-left text-gray-400"></i>
@@ -712,7 +729,7 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- 1.6 قسم تحويل الصور إلى ملف PDF -->
+        <!-- 1.6 قسم تحويل الصور إلى ملف PDF (تحويل وتنزيل تلقائي مباشر) -->
         <!-- ========================================== -->
         <section id="pdfSection" class="hidden space-y-4">
             <div class="maroon-card p-4 space-y-3.5">
@@ -724,12 +741,12 @@
                     <span id="pdfImageCounter" class="text-xs px-2.5 py-1 rounded-lg bg-maroon-base font-black">0 / 40</span>
                 </div>
 
-                <p class="text-xs text-gray-300">الخطوة 1: اختر الصور من جهازك (الحد الأقصى المسموح به <strong class="text-white">40 صورة</strong>):</p>
+                <p class="text-xs text-gray-300">اختر الصور من جهازك (حتى <strong class="text-white">40 صورة</strong>)، وعند الضغط على زر التحويل سيتم إنشاء ملف الـ PDF وتنزيله على جهازك مباشرة:</p>
 
                 <!-- حقل اختيار الملفات المخفي -->
                 <input type="file" id="pdfImagesInput" accept="image/*" multiple onchange="handlePdfImagesSelect(event)" style="display: none;">
 
-                <!-- زر صريح ومباشر لاختيار الصور من الجهاز -->
+                <!-- زر اختيار الصور من الجهاز -->
                 <button type="button" onclick="document.getElementById('pdfImagesInput').click()" class="w-full border-2 border-dashed border-maroon-light hover:border-maroon-glow bg-black/90 active:bg-maroon-dark/40 rounded-2xl p-5 flex flex-col items-center justify-center cursor-pointer transition-all">
                     <div class="w-14 h-14 rounded-full bg-maroon-base border border-maroon-glow flex items-center justify-center mb-2.5 shadow-lg">
                         <i class="fa-solid fa-images text-2xl text-white"></i>
@@ -744,11 +761,11 @@
                     <input type="text" id="pdfFileNameInput" value="THE_BURAQ_Images" placeholder="اسم الملف" class="maroon-input w-full p-2.5 text-sm">
                 </div>
 
-                <!-- الخطوة 2: زر التحويل -->
+                <!-- زر التحويل والتنزيل الفوري -->
                 <div class="flex gap-2">
-                    <button type="button" id="convertPdfBtn" onclick="convertImagesToPDF()" class="maroon-btn flex-1 py-3.5 text-sm flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
-                        <span>تحويل الصور إلى ملف PDF الآن</span>
+                    <button type="button" id="convertPdfBtn" onclick="convertAndDownloadPDF()" class="maroon-btn flex-1 py-3.5 text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-arrow-down text-base"></i>
+                        <span>تحويل وتنزيل ملف PDF الآن</span>
                     </button>
                     <button type="button" onclick="clearPdfImages()" title="حذف جميع الصور" class="maroon-btn px-4 py-3.5 text-sm shrink-0">
                         <i class="fa-solid fa-trash-can"></i>
@@ -756,14 +773,14 @@
                 </div>
             </div>
 
-            <!-- الخطوة 3: بطاقة نتيجة الملف الجاهز بعد التحويل -->
-            <div id="pdfReadyResultCard" class="hidden maroon-card p-5 border-2 border-maroon-glow space-y-4 bg-black shadow-2xl">
+            <!-- بطاقة تأكيد التنزيل وإعادة التحميل عند الحاجة -->
+            <div id="pdfReadyResultCard" class="hidden maroon-card p-5 border-2 border-maroon-glow space-y-3.5 bg-black shadow-2xl">
                 <div class="flex items-center gap-3 border-b border-maroon-base pb-3">
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-maroon-light to-maroon-dark border border-maroon-glow flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-file-pdf text-3xl text-white"></i>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <span class="inline-block px-2 py-0.5 rounded bg-maroon-base text-[10px] font-bold text-white mb-1">الملف جاهز للتنزيل ✓</span>
+                        <span class="inline-block px-2 py-0.5 rounded bg-maroon-base text-[10px] font-bold text-white mb-1">تم التحويل وبدأ التنزيل تلقائياً ✓</span>
                         <h3 id="readyPdfName" dir="ltr" class="text-sm font-black text-white truncate text-right">THE_BURAQ_Images.pdf</h3>
                         <div class="flex items-center gap-3 text-xs text-gray-300 mt-1 font-bold">
                             <span><i class="fa-regular fa-file-lines text-maroon-glow ml-1"></i><span id="readyPdfPages">0</span> صفحات</span>
@@ -773,23 +790,23 @@
                     </div>
                 </div>
 
-                <!-- زر تنزيل الملف بالجهاز -->
-                <button type="button" onclick="downloadGeneratedPdf()" class="maroon-btn w-full py-4 text-base flex items-center justify-center gap-2.5 animate-pulse">
-                    <i class="fa-solid fa-download text-lg"></i>
-                    <span>تنزيل الملف بالجهاز</span>
+                <!-- زر إعادة التنزيل الفوري في حال لم يكتمل -->
+                <button type="button" onclick="triggerDirectPdfDownload()" class="maroon-btn w-full py-3.5 text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download text-base"></i>
+                    <span>إعادة تنزيل الملف مرة أخرى</span>
                 </button>
 
-                <!-- رابط مباشر بديل في حال منع المتصفح التنزيل التلقائي -->
-                <a id="directPdfFallbackLink" href="#" download="THE_BURAQ_Images.pdf" target="_blank" class="hidden w-full py-2.5 px-3 rounded-xl bg-maroon-base/40 border border-maroon-glow text-xs font-bold text-white text-center flex items-center justify-center gap-2">
+                <!-- رابط مباشر احتياطي -->
+                <a id="directPdfFallbackLink" href="#" download="THE_BURAQ_Images.pdf" class="w-full py-2.5 px-3 rounded-xl bg-maroon-base/40 border border-maroon-glow text-xs font-bold text-white text-center flex items-center justify-center gap-2">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    <span>اضغط هنا إذا لم يبدأ التنزيل تلقائياً</span>
+                    <span>رابط التنزيل المباشر للملف (PDF)</span>
                 </a>
 
-                <!-- أزرار إضافية: معاينة الصفحات أو إنشاء ملف جديد -->
+                <!-- أزرار إضافية: معاينة الصفحات أو ملف جديد -->
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" onclick="openPdfPreviewModal()" class="py-2.5 px-3 rounded-xl bg-maroon-dark/70 border border-maroon-base text-xs font-bold text-white flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-eye"></i>
-                        <span>معاينة صفحات الملف</span>
+                        <span>معاينة الصفحات</span>
                     </button>
                     <button type="button" onclick="clearPdfImages()" class="py-2.5 px-3 rounded-xl bg-black border border-maroon-base text-xs font-bold text-gray-300 flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-rotate-right"></i>
@@ -815,7 +832,7 @@
                 </div>
                 <div id="pdfModalPagesList" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
                 <div class="p-3 border-t border-maroon-base bg-surface">
-                    <button type="button" onclick="downloadGeneratedPdf()" class="maroon-btn w-full py-3 text-sm flex items-center justify-center gap-2">
+                    <button type="button" onclick="triggerDirectPdfDownload()" class="maroon-btn w-full py-3 text-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-download"></i>
                         <span>تنزيل الملف بالجهاز</span>
                     </button>
@@ -1089,6 +1106,24 @@
             </div>
         </section>
 
+        <!-- ========================================== -->
+        <!-- 1.9 قسم الفيديوهات (مشغل فيديو مباشر فقط) -->
+        <!-- ========================================== -->
+        <section id="videosSection" class="hidden space-y-4">
+            <div class="maroon-card p-3">
+                <div class="w-full overflow-hidden rounded-2xl border-2 border-maroon-light bg-black shadow-2xl">
+                    <video
+                        id="buraqDirectVideo"
+                        class="w-full h-auto block max-h-[75vh] bg-black"
+                        controls
+                        playsinline
+                        preload="metadata">
+                        <source src="https://www.image2url.com/r2/default/videos/1796264008894-3b0b5095-cc0a-4e94-8e7d-05c06b047491.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- ========================================== -->
@@ -1125,7 +1160,7 @@
     // ==========================================
     // إدارة التنقل بين الأقسام وزر الرجوع
     // ==========================================
-    const sections = ['homeSection', 'ageSection', 'qrSection', 'passwordSection', 'eventsSection', 'budgetSection', 'pdfSection', 'currencySection', 'speedSection'];
+    const sections = ['homeSection', 'ageSection', 'qrSection', 'passwordSection', 'eventsSection', 'budgetSection', 'pdfSection', 'currencySection', 'speedSection', 'videosSection'];
 
     function openSection(sectionId) {
         sections.forEach(id => {
@@ -1134,6 +1169,12 @@
         document.getElementById(sectionId).classList.remove('hidden');
         document.getElementById('backBtn').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // إيقاف الفيديو تلقائياً عند مغادرة قسم الفيديوهات
+        const vid = document.getElementById('buraqDirectVideo');
+        if (vid && sectionId !== 'videosSection') {
+            vid.pause();
+        }
     }
 
     function goHome() {
@@ -1143,6 +1184,12 @@
         document.getElementById('homeSection').classList.remove('hidden');
         document.getElementById('backBtn').classList.add('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // إيقاف الفيديو تلقائياً عند الرجوع إلى الرئيسية
+        const vid = document.getElementById('buraqDirectVideo');
+        if (vid) {
+            vid.pause();
+        }
     }
 
     // دالة إشعارات أنيقة بديلة لـ alert
@@ -1221,7 +1268,7 @@
             const liveSecEl = document.getElementById('liveTotalSeconds');
             liveSecEl.innerText = totalSeconds.toLocaleString('en-US');
             liveSecEl.classList.remove('tick-anim');
-            void liveSecEl.offsetWidth; // إعادة تشغيل الحركة
+            void liveSecEl.offsetWidth;
             liveSecEl.classList.add('tick-anim');
 
             const currentSec = String(totalSeconds % 60).padStart(2, '0');
@@ -1251,20 +1298,6 @@
         });
 
         document.getElementById('qrResultCard').classList.remove('hidden');
-    }
-
-    function autoGenerateQRCode() {
-        const text = document.getElementById('qrInput').value.trim();
-        if (!text) {
-            document.getElementById('qrResultCard').classList.add('hidden');
-            return;
-        }
-        renderQR(text);
-    }
-
-    function clearQRInput() {
-        document.getElementById('qrInput').value = '';
-        document.getElementById('qrResultCard').classList.add('hidden');
     }
 
     function generateQRCode() {
@@ -1339,7 +1372,6 @@
 
         document.getElementById('generatedPassword').innerText = password;
 
-        // تحديث مؤشر القوة
         const strengthBar = document.getElementById('strengthBar');
         const strengthLabel = document.getElementById('strengthLabel');
         if (length >= 14 && useSymbols && useNumbers) {
@@ -1370,7 +1402,6 @@
     // ==========================================
     const arabicDays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
-    // المواعيد الفلكية القادمة (نحن في ديسمبر 2026)
     const ramadanDate = new Date('2027-02-08T00:00:00');
     const adhaDate = new Date('2027-05-16T00:00:00');
 
@@ -1392,7 +1423,6 @@
         document.getElementById('ramadanDayName').innerText = 'يوم ' + arabicDays[ramadanDate.getDay()];
         document.getElementById('adhaDayName').innerText = 'يوم ' + arabicDays[adhaDate.getDay()];
 
-        // عرض العطل الرسمية وحساب الأيام المتبقية
         const listContainer = document.getElementById('holidaysList');
         const now = new Date();
         listContainer.innerHTML = '';
@@ -1416,18 +1446,15 @@
             listContainer.innerHTML += itemHTML;
         });
 
-        // تحديث العد التنازلي التنازلي كل ثانية
         function updateCountdowns() {
             const current = new Date();
 
-            // رمضان
             const diffRam = Math.max(0, ramadanDate - current);
             document.getElementById('ramDays').innerText = Math.floor(diffRam / (1000 * 60 * 60 * 24));
             document.getElementById('ramHours').innerText = Math.floor((diffRam / (1000 * 60 * 60)) % 24);
             document.getElementById('ramMins').innerText = Math.floor((diffRam / 1000 / 60) % 60);
             document.getElementById('ramSecs').innerText = Math.floor((diffRam / 1000) % 60);
 
-            // عيد الأضحى
             const diffAdha = Math.max(0, adhaDate - current);
             document.getElementById('adhaDays').innerText = Math.floor(diffAdha / (1000 * 60 * 60 * 24));
             document.getElementById('adhaHours').innerText = Math.floor((diffAdha / (1000 * 60 * 60)) % 24);
@@ -1533,11 +1560,12 @@
     }
 
     // ==========================================
-    // 1.6 منطق تحويل الصور إلى ملف PDF (حد أقصى 40 صورة)
+    // 1.6 منطق تحويل الصور إلى ملف PDF وتنزيله تلقائياً (حد أقصى 40 صورة)
     // ==========================================
     let selectedPdfImages = [];
     let generatedPdfBlob = null;
     let generatedPdfDoc = null;
+    let generatedPdfUrl = null;
     let generatedPdfFileName = 'THE_BURAQ_Images.pdf';
     const MAX_PDF_IMAGES = 40;
 
@@ -1557,7 +1585,6 @@
             showToast(`تمت إضافة ${remainingSlots} صورة فقط للوصول للحد الأقصى (40 صورة)`);
         }
 
-        // إخفاء بطاقة النتيجة السابقة عند تعديل الصور
         document.getElementById('pdfReadyResultCard').classList.add('hidden');
         generatedPdfBlob = null;
 
@@ -1593,6 +1620,10 @@
         selectedPdfImages = [];
         generatedPdfBlob = null;
         generatedPdfDoc = null;
+        if (generatedPdfUrl) {
+            URL.revokeObjectURL(generatedPdfUrl);
+            generatedPdfUrl = null;
+        }
         document.getElementById('pdfReadyResultCard').classList.add('hidden');
         renderPdfImagesGrid();
         showToast('تم مسح الصور وإعادة التعيين');
@@ -1629,7 +1660,6 @@
         });
     }
 
-    // تحويل أي صورة إلى صيغة JPEG متوافقة 100% مع jsPDF عبر Canvas لمنع الصفحات الفارغة
     function prepareImageForPdf(src) {
         return new Promise((resolve) => {
             const img = new Image();
@@ -1659,7 +1689,7 @@
         return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
     }
 
-    async function convertImagesToPDF() {
+    async function convertAndDownloadPDF() {
         if (selectedPdfImages.length === 0) {
             showToast('يرجى اختيار صورة واحدة على الأقل أولاً');
             return;
@@ -1668,7 +1698,7 @@
         const btn = document.getElementById('convertPdfBtn');
         const originalHtml = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري دمج الصور في PDF...</span>`;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري التحويل وتنزيل الملف...</span>`;
 
         try {
             const { jsPDF } = window.jspdf;
@@ -1695,63 +1725,48 @@
             let fileName = document.getElementById('pdfFileNameInput').value.trim() || 'THE_BURAQ_Images';
             if (!fileName.toLowerCase().endsWith('.pdf')) fileName += '.pdf';
 
+            if (generatedPdfUrl) {
+                URL.revokeObjectURL(generatedPdfUrl);
+            }
+
             generatedPdfDoc = pdf;
             generatedPdfFileName = fileName;
             generatedPdfBlob = pdf.output('blob');
+            generatedPdfUrl = URL.createObjectURL(generatedPdfBlob);
 
-            // تحديث بطاقة النتيجة وإظهارها للمستخدم
             document.getElementById('readyPdfName').innerText = generatedPdfFileName;
             document.getElementById('readyPdfPages').innerText = selectedPdfImages.length;
             document.getElementById('readyPdfSize').innerText = formatFileSize(generatedPdfBlob.size);
 
-            // تجهيز الرابط المباشر كخيار إضافي مضمون على الهواتف
-            const fallbackUrl = URL.createObjectURL(generatedPdfBlob);
             const fallbackLink = document.getElementById('directPdfFallbackLink');
-            fallbackLink.href = fallbackUrl;
+            fallbackLink.href = generatedPdfUrl;
             fallbackLink.setAttribute('download', generatedPdfFileName);
-            fallbackLink.classList.remove('hidden');
 
             const resultCard = document.getElementById('pdfReadyResultCard');
             resultCard.classList.remove('hidden');
-            resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-            showToast('تم تحويل الصور إلى ملف PDF بنجاح! اضغط تنزيل الملف بالجهاز');
+            triggerDirectPdfDownload();
+
         } catch (err) {
             console.error(err);
-            showToast('حدث خطأ أثناء إنشاء ملف الـ PDF');
+            showToast('حدث خطأ أثناء تحويل الصور إلى ملف PDF');
         } finally {
             btn.disabled = false;
             btn.innerHTML = originalHtml;
         }
     }
 
-    async function downloadGeneratedPdf() {
+    function triggerDirectPdfDownload() {
         if (!generatedPdfBlob && !generatedPdfDoc) {
             showToast('يرجى تحويل الصور أولاً');
             return;
         }
 
         const blob = generatedPdfBlob || generatedPdfDoc.output('blob');
-        const pdfFile = new File([blob], generatedPdfFileName, { type: 'application/pdf' });
+        const url = generatedPdfUrl || URL.createObjectURL(blob);
+        generatedPdfUrl = url;
 
-        // 1. المحاولة الأولى: المشاركة/الحفظ الأصلي للهواتف (Web Share API) إن كان مدعوماً للملفات
-        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-            try {
-                await navigator.share({
-                    files: [pdfFile],
-                    title: generatedPdfFileName
-                });
-                showToast('تم فتح نافذة حفظ ومشاركة الملف بنجاح');
-                return;
-            } catch (shareErr) {
-                if (shareErr.name === 'AbortError') return;
-                // المتابعة للطرق البديلة في حال فشل المشاركة
-            }
-        }
-
-        // 2. المحاولة الثانية: التنزيل المباشر عبر Blob URL
         try {
-            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.style.display = 'none';
             a.href = url;
@@ -1759,22 +1774,13 @@
             a.rel = 'noopener';
             document.body.appendChild(a);
             a.click();
-
             setTimeout(() => {
                 if (a.parentNode) document.body.removeChild(a);
             }, 3000);
-
-            showToast('بدأ تنزيل الملف! تفقد شريط الإشعارات أو مجلد التنزيلات');
+            showToast('تم تحويل الصور وبدأ تنزيل ملف PDF على جهازك!');
         } catch (e) {
-            // 3. المحاولة الثالثة: فتح الملف بصيغة Data URI في نافذة جديدة ليتمكن المستخدم من حفظه
             if (generatedPdfDoc) {
-                const dataUri = generatedPdfDoc.output('datauristring');
-                const win = window.open();
-                if (win) {
-                    win.document.write(`<iframe src="${dataUri}" frameborder="0" style="border:0; top:0px; left:0px; bottom:0px; right:0px; width:100%; height:100%;" allowfullscreen></iframe>`);
-                } else {
-                    generatedPdfDoc.save(generatedPdfFileName);
-                }
+                generatedPdfDoc.save(generatedPdfFileName);
             }
         }
     }
@@ -1815,7 +1821,6 @@
         TRY: 'ليرة تركية'
     };
 
-    // أسعار صرف تقريبية لكل 1 دولار أمريكي (ما عدا الدينار يأخذ من الحقل القابل للتعديل)
     const usdBaseRates = {
         USD: 1,
         EUR: 0.92,
@@ -1855,7 +1860,7 @@
     function getRatePerUsd(currencyCode) {
         if (currencyCode === 'IQD') {
             const usd100 = parseFloat(document.getElementById('usd100RateInput').value) || 150000;
-            return usd100 / 100; // سعر الـ 1 دولار بالدينار
+            return usd100 / 100;
         }
         return usdBaseRates[currencyCode] || 1;
     }
@@ -1868,7 +1873,6 @@
         const fromRateToUsd = getRatePerUsd(fromCur);
         const toRateFromUsd = getRatePerUsd(toCur);
 
-        // التحويل أولاً إلى الدولار ثم إلى العملة المستهدفة
         const amountInUsd = amount / fromRateToUsd;
         const converted = amountInUsd * toRateFromUsd;
 
@@ -1925,7 +1929,6 @@
         const weight = parseFloat(document.getElementById('goldWeightInput').value) || 0;
         const unit = document.getElementById('goldUnitSelect').value;
 
-        // 1 مثقال عراقي = 5 غرام
         const gramPrice = mithqalPrice / 5;
         const totalIqd = unit === 'mithqal' ? (weight * mithqalPrice) : (weight * gramPrice);
 
@@ -1969,7 +1972,6 @@
     function setGaugeVisual(mbps, maxScaleMbps = 100, labelText = 'سرعة التحميل (Download)') {
         const safeVal = Math.max(0, Number(mbps) || 0);
         const clampedRatio = Math.min(1, safeVal / maxScaleMbps);
-        // الزاوية تبدأ من -135 درجة وتصل إلى +45 درجة (نصف دائرة 180 درجة)
         const deg = -135 + (clampedRatio * 180);
         document.getElementById('speedGaugeArc').style.transform = `rotate(${deg}deg)`;
         document.getElementById('speedGaugeValue').innerText = safeVal.toFixed(2);
@@ -1987,7 +1989,6 @@
 
     function formatDownloadDuration(sizeMB, speedMbps) {
         if (!speedMbps || speedMbps <= 0) return '--';
-        // 1 ميجابايت = 8 ميجابت (تقريب عملي لسرعات الشبكات)
         const totalBits = sizeMB * 8;
         const seconds = totalBits / speedMbps;
         if (seconds < 1) return 'أقل من ثانية';
@@ -2009,7 +2010,6 @@
     async function measurePingAndJitter(signal) {
         const samples = [];
         const pingCount = 6;
-        // طلب خفيف محلي/نفس المصدر مع منع الكاش لقياس زمن الاستجابة بدقة
         const pingTarget = `${window.location.origin}${window.location.pathname}?ping_probe=`;
 
         for (let i = 0; i < pingCount; i++) {
@@ -2022,16 +2022,13 @@
                     signal
                 });
             } catch (_) {
-                // في حال عدم دعم HEAD أو حجب الطلب، نقيس زمن محاولة خفيفة
                 try {
                     await fetch(`${pingTarget}${Date.now()}_${i}`, {
                         method: 'GET',
                         cache: 'no-store',
                         signal
                     });
-                } catch (_err) {
-                    // تجاهل الخطأ أثناء القياس
-                }
+                } catch (_err) {}
             }
             const t1 = performance.now();
             const rtt = Math.max(2, Math.min(950, t1 - t0));
@@ -2057,7 +2054,6 @@
     }
 
     async function measureDownloadSpeed(signal) {
-        // نبضات بيانات بأحجام متدرجة لاختبار سرعة التحميل عبر performance.now()
         const chunkSizesBytes = [250 * 1024, 600 * 1024, 1200 * 1024, 2000 * 1024];
         let totalBytesMeasured = 0;
         let totalSecondsMeasured = 0;
@@ -2068,7 +2064,6 @@
             const size = chunkSizesBytes[i];
             setSpeedProgress(20 + ((i / chunkSizesBytes.length) * 40), `قياس سرعة التحميل (${i + 1}/${chunkSizesBytes.length})...`);
 
-            // استخدام نقطة بيانات عامة خفيفة مع معطلات كاش، مع التبديل للتقدير الآمن عند الحجب
             const probeUrl = `https://httpbin.org/bytes/${size}?cacheBust=${Date.now()}_${i}`;
             const start = performance.now();
             try {
@@ -2086,7 +2081,6 @@
                 }
             } catch (err) {
                 if (err.name === 'AbortError') throw err;
-                // في حال حجب الشبكة الخارجية أو عدم توفر إنترنت، نستخدم تقديراً واقعياً من الاتصال
             }
         }
 
@@ -2095,7 +2089,6 @@
             return { mbps: Number(Math.max(0.2, avgMbps).toFixed(2)), estimated: false };
         }
 
-        // تقدير احتياطي عند غياب الاتصال أو حجب الطلبات في البيئات المعزولة
         const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
         let fallbackMbps = 12.5;
         if (!navigator.onLine) {
@@ -2106,7 +2099,6 @@
             fallbackMbps = 18 + Math.random() * 22;
         }
 
-        // حركة مؤشر سلسة أثناء التقدير
         for (let step = 1; step <= 4; step++) {
             if (!speedTestActive) break;
             const partial = (fallbackMbps * step) / 4;
@@ -2157,7 +2149,6 @@
             return { mbps: Number(Math.max(0.1, avgUpMbps).toFixed(2)), estimated: false };
         }
 
-        // تقدير نسبة الرفع بناءً على التحميل وحالة الشبكة
         const estimatedUp = !navigator.onLine
             ? 0
             : Math.max(0.5, downloadMbps * (0.35 + Math.random() * 0.25));
